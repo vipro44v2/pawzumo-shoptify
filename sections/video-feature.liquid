@@ -1,0 +1,342 @@
+<section class="video-feature section-{{ section.id }} section-{{ section.id }}-padding">
+
+  <div class="page-width">
+     {% if section.settings.heading != blank %}
+          <h2 class="feature-heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+    <div class="video-feature-wrapper">
+       
+      <!-- LEFT: VIDEO SLIDER -->
+      <div class="video-slider swiper video-slider-{{ section.id }}">
+        <div class="swiper-wrapper">
+
+          {% for block in section.blocks %}
+            {% if block.type == 'video' %}
+              <div class="swiper-slide video-slide">
+
+                {% if block.settings.video != blank %}
+                  {{
+                    block.settings.video
+                    | video_tag:
+                      autoplay: true,
+                      loop: true,
+                      muted: true,
+                      controls: false
+                  }}
+                {% endif %}
+
+              </div>
+            {% endif %}
+          {% endfor %}
+
+        </div>
+
+        <!-- NAV -->
+        <div class="swiper-button-prev slider-prev-{{ section.id }}"></div>
+        <div class="swiper-button-next slider-next-{{ section.id }}"></div>
+
+      </div>
+
+      <!-- RIGHT -->
+      <div class="feature-content">
+
+      
+
+        {% if section.settings.text != blank %}
+          <p class="feature-text">{{ section.settings.text }}</p>
+        {% endif %}
+
+        <div class="feature-list">
+          {% for block in section.blocks %}
+            {% if block.type == 'feature' %}
+              <div class="feature-item">
+
+                <div class="feature-circle" data-percent="{{ block.settings.percent }}">
+                  <svg viewBox="0 0 36 36" class="circle-chart">
+
+                    <path class="circle-bg"
+                      d="M18 2.0845
+                      a 15.9155 15.9155 0 0 1 0 31.831
+                      a 15.9155 15.9155 0 0 1 0 -31.831"/>
+
+                    <path class="circle"
+                      d="M18 2.0845
+                      a 15.9155 15.9155 0 0 1 0 31.831
+                      a 15.9155 15.9155 0 0 1 0 -31.831"/>
+
+                    <text x="18" y="20.35" class="circle-text">
+                      {{ block.settings.percent }}%
+                    </text>
+
+                  </svg>
+                </div>
+
+                <div class="feature-desc">
+                  {{ block.settings.text }}
+                </div>
+
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+.section-{{ section.id }}{
+  background: {{ section.settings.bg_color }};
+}
+
+.section-{{ section.id }} .page-width{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* padding */
+.section-{{ section.id }}-padding{
+  padding-top: {{ section.settings.padding_top_desktop }}px;
+  padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+}
+
+@media(max-width:749px){
+  .section-{{ section.id }}-padding{
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+}
+
+/* layout */
+.section-{{ section.id }} .video-feature-wrapper{
+  display:flex;
+  gap:40px;
+  align-items:center;
+}
+
+.section-{{ section.id }} .video-slider{
+  width:50%;
+  position:relative;
+}
+
+.section-{{ section.id }} .video-slide{
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.section-{{ section.id }} video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* nav */
+.section-{{ section.id }} .swiper-button-prev,
+.section-{{ section.id }} .swiper-button-next{
+  color:#000;
+}
+
+.section-{{ section.id }} .feature-content{
+  width:50%;
+}
+
+.section-{{ section.id }} .feature-heading{
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:25px;
+  text-align:center;
+}
+
+.section-{{ section.id }} .feature-text{
+  margin-bottom:20px;
+  color:#666;
+}
+
+.section-{{ section.id }} .feature-item{
+  display:flex;
+  gap:15px;
+  margin-bottom:18px;
+}
+
+/* circle */
+.section-{{ section.id }} .feature-circle{
+  width:70px;
+  height:70px;
+}
+
+.section-{{ section.id }} .circle-chart{
+  width:100%;
+  height:100%;
+}
+
+.section-{{ section.id }} .circle-bg{
+  fill:none;
+  stroke:#eee;
+  stroke-width:3;
+}
+
+.section-{{ section.id }} .circle{
+  fill:none;
+  stroke:#f97316;
+  stroke-width:3;
+  stroke-linecap:round;
+}
+
+.section-{{ section.id }} .circle-text{
+  fill:#f97316;
+  font-size:8px;
+  text-anchor:middle;
+}
+
+/* mobile */
+@media(max-width:749px){
+  .section-{{ section.id }} .video-feature-wrapper{
+    flex-direction:column;
+  }
+
+  .section-{{ section.id }} .video-slider,
+  .section-{{ section.id }} .feature-content{
+    width:100%;
+  }
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js" defer></script>
+
+<script>
+window.addEventListener("load", function(){
+
+  if(typeof Swiper !== "undefined"){
+    new Swiper(".video-slider-{{ section.id }}",{
+      slidesPerView:2,
+      spaceBetween:15,
+      navigation:{
+        nextEl:".slider-next-{{ section.id }}",
+        prevEl:".slider-prev-{{ section.id }}"
+      },
+      breakpoints:{
+        768:{
+          slidesPerView:2,
+          spaceBetween:20
+        }
+      }
+    });
+  }
+
+  document.querySelectorAll(".section-{{ section.id }} .feature-circle").forEach(el=>{
+    const percent = el.dataset.percent;
+    const circle = el.querySelector(".circle");
+
+    const radius = 15.9155;
+    const circumference = 2 * Math.PI * radius;
+
+    circle.style.strokeDasharray = circumference;
+    circle.style.strokeDashoffset = circumference - (percent/100)*circumference;
+  });
+
+});
+</script>
+
+{% schema %}
+{
+  "name": "Video + Feature",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "LOVED BY REAL PET MOMS"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "A few sweet facts about pet moms..."
+    },
+
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding top desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding bottom desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 40
+    }
+  ],
+
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Upload Video"
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "percent",
+          "label": "Percent",
+          "default": "95"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Video + Feature"
+    }
+  ]
+}
+{% endschema %}

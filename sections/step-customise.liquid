@@ -1,0 +1,233 @@
+<section class="custom-steps section-{{ section.id }}">
+
+  <div class="page-width">
+
+    {% if section.settings.heading != blank %}
+      <h2 class="steps-heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {% if section.settings.video_text != blank %}
+      <div class="steps-video">
+  <a href="{{ section.settings.video_link }}" target="_blank" class="video-link">
+    
+    <span class="video-icon">
+      ▶
+    </span>
+
+    <span class="video-text">
+      {{ section.settings.video_text }}
+    </span>
+
+  </a>
+</div>
+    {% endif %}
+
+    <div class="steps-wrapper">
+      {% for block in section.blocks %}
+        <div class="step-item">
+
+          {% if block.settings.image != blank %}
+            <img src="{{ block.settings.image | image_url: width: 400 }}" alt="">
+          {% endif %}
+
+          
+
+          <div class="step-title">
+            {{ block.settings.title }}
+          </div>
+
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.settings.button_text != blank %}
+      <div class="steps-btn">
+        <a href="{{ section.settings.button_link }}" class="btn-main">
+          {{ section.settings.button_text }}
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+    .section-{{ section.id }} .steps-video{
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.section-{{ section.id }} .video-link{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+/* icon tròn */
+.section-{{ section.id }} .video-icon{
+  width: 36px;
+  height: 36px;
+  background: #ff4d2d;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+/* text */
+.section-{{ section.id }} .video-text{
+  color: #ff4d2d;
+  font-weight: 600;
+}
+.section-{{ section.id }}{
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.section-{{ section.id }} .page-width{
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* heading */
+.section-{{ section.id }} .steps-heading{
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* video */
+.section-{{ section.id }} .steps-video{
+  margin-bottom: 30px;
+}
+
+.section-{{ section.id }} .steps-video a{
+  color: #ff4d2d;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* grid */
+.section-{{ section.id }} .steps-wrapper{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.section-{{ section.id }} .step-item{
+  width: 23%;
+  text-align: center;
+}
+
+.section-{{ section.id }} .step-item img{
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* text */
+.section-{{ section.id }} .step-number{
+  margin-top: 10px;
+  font-weight: 700;
+  color: #6b4fd3;
+}
+
+.section-{{ section.id }} .step-title{
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+/* button */
+.section-{{ section.id }} .steps-btn{
+  margin-top: 30px;
+}
+
+.section-{{ section.id }} .btn-main{
+  background: #ff7a1a;
+  color: #fff;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* 📱 MOBILE */
+@media(max-width: 767px){
+
+  .section-{{ section.id }} .steps-wrapper{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .section-{{ section.id }} .step-item{
+    width: 100%;
+  }
+
+}
+</style>
+
+{% schema %}
+{
+  "name": "Custom Steps",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "HOW TO CUSTOMIZE YOURS?"
+    },
+    {
+      "type": "text",
+      "id": "video_text",
+      "label": "Video text",
+      "default": "Watch video tutorial"
+    },
+    {
+      "type": "url",
+      "id": "video_link",
+      "label": "Video link"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "CUSTOMIZE YOURS NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Step title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Steps"
+    }
+  ]
+}
+{% endschema %}

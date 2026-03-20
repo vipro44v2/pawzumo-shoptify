@@ -1,0 +1,281 @@
+<section class="section-{{ section.id }} section-{{ section.id }}-padding">
+
+  <div class="section-{{ section.id }}-container">
+
+    <div class="mothers-wrapper">
+
+      <!-- LEFT -->
+      <div class="mothers-left">
+
+        {% if section.settings.heading != blank %}
+          <h2 class="mothers-heading">
+            {{ section.settings.heading }}
+          </h2>
+        {% endif %}
+
+        {% if section.settings.text != blank %}
+          <p class="mothers-text">
+            {{ section.settings.text }}
+          </p>
+        {% endif %}
+
+        <!-- COUNTDOWN -->
+        <div class="countdown" data-date="{{ section.settings.date }}">
+
+          <div class="time-box">
+            <span class="num" data-days>00</span>
+            <span class="label">DAYS</span>
+          </div>
+
+          <div class="time-box">
+            <span class="num" data-hours>00</span>
+            <span class="label">HOURS</span>
+          </div>
+
+          <div class="time-box">
+            <span class="num" data-minutes>00</span>
+            <span class="label">MINUTES</span>
+          </div>
+
+          <div class="time-box">
+            <span class="num" data-seconds>00</span>
+            <span class="label">SECONDS</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+      <div class="mothers-right">
+        {% if section.settings.image != blank %}
+          <img
+            src="{{ section.settings.image | image_url: width: 800 }}"
+            alt=""
+          >
+        {% endif %}
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+/* ===== PADDING ===== */
+.section-{{ section.id }}-padding{
+  padding-top: {{ section.settings.padding_top_desktop }}px;
+  padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+}
+
+@media(max-width:749px){
+  .section-{{ section.id }}-padding{
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+}
+
+/* ===== CONTAINER (KHÔNG FULL WIDTH) ===== */
+.section-{{ section.id }} .section-{{ section.id }}-container{
+  max-width:{{section.settings.container_width}}px;
+  margin:0 auto;
+  background: {{ section.settings.bg_color }};
+  border-radius:20px;
+  padding:40px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ===== WRAPPER ===== */
+.section-{{ section.id }} .mothers-wrapper{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+}
+
+/* ===== LEFT ===== */
+.section-{{ section.id }} .mothers-left{
+  max-width:600px;
+}
+
+.section-{{ section.id }} .mothers-heading{
+  font-size:40px;
+  font-weight:700;
+  color:#d9355f;
+  margin-bottom:10px;
+}
+
+.section-{{ section.id }} .mothers-text{
+  font-size:16px;
+  color:#333;
+  margin-bottom:25px;
+  line-height:1.6;
+}
+
+/* ===== COUNTDOWN ===== */
+.section-{{ section.id }} .countdown{
+  display:flex;
+  gap:15px;
+}
+
+.section-{{ section.id }} .time-box{
+  background:#d9355f;
+  color:#fff;
+  padding:15px 18px;
+  border-radius:10px;
+  text-align:center;
+  min-width:97px;
+}
+
+.section-{{ section.id }} .num{
+  font-size:26px;
+  font-weight:700;
+  display:block;
+}
+
+.section-{{ section.id }} .label{
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+/* ===== RIGHT ===== */
+.section-{{ section.id }} .mothers-right img{
+  width:100%;
+  display:block;
+  border-radius:12px;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:749px){
+  .section-{{ section.id }} .mothers-wrapper{
+    flex-direction:column;
+  }
+
+  .section-{{ section.id }} .countdown{
+    flex-wrap:wrap;
+  }
+}
+
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  const countdown = document.querySelector(".section-{{ section.id }} .countdown");
+  if(!countdown) return;
+
+  const targetDate = new Date(countdown.dataset.date + "T00:00:00").getTime();
+  
+
+  function updateCountdown(){
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    if(diff < 0) return;
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((diff % (1000*60)) / 1000);
+
+    countdown.querySelector("[data-days]").innerText = days;
+    countdown.querySelector("[data-hours]").innerText = hours;
+    countdown.querySelector("[data-minutes]").innerText = minutes;
+    countdown.querySelector("[data-seconds]").innerText = seconds;
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+});
+</script>
+
+{% schema %}
+{
+  "name": "Mother's Day Countdown",
+  "settings": [
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container Width",
+      "min": 1000,
+      "max": 2000,
+      "step": 100,
+      "default": 1500,
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "MOTHER’S DAY"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Dear all the moms, we may have paws instead of words..."
+    },
+    {
+      "type": "text",
+      "id": "date",
+      "label": "Countdown Date (YYYY-MM-DD)",
+      "default": "2026-05-10"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Right Image"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#f4e1d2"
+    },
+
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 40,
+      "label": "Padding top desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 40,
+      "label": "Padding bottom desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 40,
+      "label": "Padding top mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 40,
+      "label": "Padding bottom mobile"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mother's Day Countdown"
+    }
+  ]
+}
+{% endschema %}
